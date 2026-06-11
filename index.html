@@ -1,1 +1,850 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>レルモ de SUU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .hidden-screen { display: none !important; }
+    /* カスタムスクロールバー */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+  </style>
+</head>
+<body class="bg-[#f3f4f6] text-gray-800 font-sans h-screen flex flex-col overflow-hidden">
 
+  <header id="main-header" class="hidden-screen bg-white border-b border-gray-200 h-16 flex-shrink-0 flex items-center justify-between px-6 z-20">
+    <div class="flex items-center gap-3 cursor-pointer" onclick="switchScreen('screen-main')">
+      <img src="画像1.png" alt="レルモ de SUU" class="h-8 object-contain">
+      <span class="text-xs text-gray-500 font-medium ml-1">v1.0.0</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="flex flex-col items-end text-sm">
+        <span class="font-medium text-gray-700">大阪 土技セ</span>
+      </div>
+      <div class="relative" id="user-menu-container">
+        <button onclick="toggleUserMenu(event)" class="w-10 h-10 rounded-full border-2 border-black flex items-center justify-center text-black hover:bg-gray-100 transition focus:outline-none">
+          <i class="fa-regular fa-user text-xl"></i>
+        </button>
+        <div id="user-dropdown" class="absolute right-0 mt-2 w-56 bg-white rounded-md shadow-lg py-1 hidden border border-gray-100 z-50">
+          <div class="px-4 py-3 border-b border-gray-100 bg-gray-50">
+            <span class="block text-xs text-gray-500 mb-1">ログインユーザー</span>
+            <span class="block text-sm font-bold text-gray-800 truncate">rm000@jrw00</span>
+          </div>
+          <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 mt-1">操作マニュアルはこちら</a>
+          <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">お問い合わせはこちら</a>
+          <div class="border-t border-gray-100 my-1"></div>
+          <a href="#" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100" onclick="logout()">ログアウト</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow flex overflow-hidden relative w-full">
+
+    <div id="screen-login" class="w-full h-full flex items-center justify-center bg-[#f0f4f8]">
+      <div class="bg-white p-10 rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] w-[400px] border border-gray-100">
+        <div class="flex flex-col items-center mb-10">
+          <img src="画像1.png" alt="レルモ de SUU" class="h-10 object-contain">
+          <p class="text-sm font-bold text-gray-500 mt-3 tracking-wider">レールモニター映像判読AIアシスタント</p>
+        </div>
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="mb-5">
+            <label class="block text-sm font-medium text-gray-700 mb-1">ユーザー名</label>
+            <input type="text" id="login-id" value="rm000@jrw00" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-[#02A2DA] focus:ring-1 focus:ring-[#02A2DA]" required>
+          </div>
+          <div class="mb-8">
+            <label class="block text-sm font-medium text-gray-700 mb-1">パスワード</label>
+            <input type="password" id="login-pw" value="password123" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-[#02A2DA] focus:ring-1 focus:ring-[#02A2DA]" required>
+          </div>
+          <button type="submit" class="w-full bg-[#02A2DA] text-white font-medium py-3 px-4 rounded hover:bg-[#028bbd] transition shadow-md">
+            ログイン
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="screen-main" class="hidden-screen w-full h-full flex overflow-hidden">
+      
+      <div class="w-[391px] bg-[#f8fafc] border-r border-gray-300 flex flex-col h-full flex-shrink-0 z-10">
+        
+        <div class="flex-grow flex flex-col min-h-0">
+          <div class="p-4 border-b border-gray-200 bg-white shrink-0">
+            <h2 class="font-bold text-gray-800 text-lg">１．レールモニターの動画を選択</h2>
+            
+            <button onclick="openDigiMap()" class="w-full mt-3 bg-white text-gray-800 font-medium py-2 px-4 rounded border border-gray-400 hover:bg-gray-50 transition shadow-sm flex justify-center items-center gap-2">
+              <svg viewBox="0 0 100 100" class="w-5 h-5" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="#000" stroke-width="8" stroke-linejoin="round">
+                  <polygon points="50,40 25,25 50,10" fill="#ffffff" />
+                  <polygon points="50,40 75,25 50,10" fill="#b1b1b1" />
+                  <polygon points="50,40 25,25 25,65 50,80" fill="#ffffff" />
+                  <polygon points="50,40 75,25 75,65 50,80" fill="#b1b1b1" />
+                  <polygon points="25,65 50,80 50,95 25,80" fill="#000000" />
+                  <polygon points="50,80 75,65 75,80 50,95" fill="#000000" />
+                </g>
+                <line x1="50" y1="80" x2="50" y2="95" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              デジマップから探す
+            </button>
+            
+            <div class="relative w-full mt-3">
+              <i class="fa-solid fa-filter absolute left-3 top-2.5 text-gray-500"></i>
+              <input type="text" placeholder="動画のファイル名でフィルタ" class="w-full pl-9 pr-3 py-1.5 text-sm border-b-2 border-black focus:outline-none focus:border-[#02A2DA] bg-transparent rounded-none">
+            </div>
+            
+          </div>
+
+          <div class="flex-grow overflow-y-auto bg-white relative">
+            <div id="video-list-loading" class="absolute inset-0 flex flex-col items-center justify-center bg-white z-10">
+              <i class="fa-solid fa-spinner fa-spin text-4xl text-[#02A2DA] mb-3"></i>
+              <span class="text-sm text-gray-500 font-medium animate-pulse">レルモ動画を取得中...</span>
+            </div>
+            <ul id="video-list" class="w-full hidden">
+            </ul>
+          </div>
+        </div>
+
+        <div class="p-4 border-t border-gray-300 bg-white flex-shrink-0 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] z-20">
+          <div class="flex justify-between items-center mb-3">
+            <div class="flex items-center gap-4">
+              <h2 class="font-bold text-gray-800 text-lg">２．判読対象を選択</h2>
+              <div class="relative">
+                <button onclick="toggleAddTargetTooltip(event)" class="bg-white text-black border border-gray-300 text-xs font-bold py-1.5 px-3 rounded hover:bg-gray-50 transition shadow-sm flex items-center gap-1 whitespace-nowrap">
+                  <i class="fa-solid fa-plus"></i>対象を追加
+                </button>
+                <div id="add-target-tooltip" class="absolute left-0 bottom-full mb-1 w-40 bg-white rounded-md shadow-lg py-1 hidden border border-gray-200 z-30">
+                  <a href="#" onclick="selectTooltipTarget(event, '工事用クレーン')" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">工事用クレーン</a>
+                  <a href="#" onclick="selectTooltipTarget(event, '工事用足場')" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">工事用足場</a>
+                  <a href="#" onclick="selectTooltipTarget(event, '工事用防音シート')" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">工事用防音シート</a>
+                  <a href="#" onclick="selectTooltipTarget(event, '工事用重機械')" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">工事用重機械</a>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openModal()" class="text-gray-500 hover:text-black hover:bg-gray-100 p-1.5 rounded transition" title="判読条件詳細設定">
+                <i class="fa-solid fa-sliders text-xl"></i>
+              </button>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-1 max-h-[216px] overflow-y-auto" id="target-tags">
+          </div>
+        </div>
+
+      </div>
+
+      <div class="flex-grow flex flex-col h-full overflow-y-auto bg-[#f0f4f8] px-6 pb-6 pt-4 relative w-full">
+        <div class="max-w-5xl w-full mx-auto flex flex-col gap-6">
+
+          <div>
+            <h2 class="font-bold text-gray-800 text-lg mb-3">３．判読区間を選択</h2>
+            
+            <div class="border border-gray-300 rounded bg-white shadow-sm overflow-hidden">
+              
+              <div class="relative bg-black w-full h-[360px] flex items-center justify-center text-white shadow-sm">
+                <img src="画像2.png" alt="Video Placeholder" class="w-full h-full object-contain">
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <button class="w-16 h-16 bg-black/60 rounded-full flex items-center justify-center hover:bg-black/80 transition shadow-lg border border-white/20">
+                    <i class="fa-solid fa-play text-2xl ml-1 text-white"></i>
+                  </button>
+                </div>
+              </div>
+              
+              <div class="p-4 bg-white border-t border-gray-200">
+                <div class="flex items-center gap-6">
+                  <div class="flex-1">
+                    <div class="flex gap-2">
+                      <input type="text" placeholder="開始キロ程" class="flex-1 px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:border-[#02A2DA]">
+                      <button class="px-4 py-2 bg-[#e6f6fc] text-[#02A2DA] font-medium border border-[#02A2DA]/30 rounded text-sm hover:bg-[#02A2DA]/20 flex items-center whitespace-nowrap transition">
+                        <i class="fa-solid fa-location-dot mr-1"></i> 現在位置
+                      </button>
+                    </div>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex gap-2">
+                      <input type="text" placeholder="終了キロ程" class="flex-1 px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:border-[#02A2DA]">
+                      <button class="px-4 py-2 bg-[#e6f6fc] text-[#02A2DA] font-medium border border-[#02A2DA]/30 rounded text-sm hover:bg-[#02A2DA]/20 flex items-center whitespace-nowrap transition">
+                        <i class="fa-solid fa-location-dot mr-1"></i> 現在位置
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full relative group">
+            <div id="start-btn-glow" class="absolute -inset-0.5 bg-[#02A2DA] rounded-lg blur opacity-0 group-hover:opacity-80 transition duration-500"></div>
+            <button id="start-btn" onclick="startAnalysis()" class="relative z-10 w-full bg-[#02A2DA] text-white font-bold text-lg py-3 px-6 rounded-lg shadow-sm transition-all duration-300 flex items-center justify-center gap-2 hover:brightness-110 border border-[#02A2DA]">
+              <span class="text-white">スタート</span>
+            </button>
+          </div>
+
+          <div id="history-section" class="bg-white border border-gray-300 rounded shadow-sm flex flex-col mb-10 overflow-hidden scroll-mt-4">
+            <div class="px-5 py-4 border-b border-gray-200 flex justify-between items-center bg-gray-50 cursor-pointer hover:bg-gray-100 transition" onclick="toggleHistory()">
+              <h2 class="font-bold text-gray-800 text-xl flex items-center select-none">
+                ４．判読履歴 <span class="font-normal text-base text-gray-500 ml-2">（240件）</span>
+                <i class="fa-solid fa-chevron-up ml-3 text-gray-400 transition-transform duration-300 rotate-180" id="history-chevron"></i>
+              </h2>
+              <div class="flex items-center text-sm font-medium text-gray-600 gap-1 bg-white border border-gray-200 rounded px-1 py-1 shadow-sm" onclick="event.stopPropagation()">
+                <button class="w-7 h-7 rounded hover:bg-gray-200 flex items-center justify-center">＜</button>
+                <button class="w-7 h-7 rounded bg-[#02A2DA] text-white flex items-center justify-center">1</button>
+                <button class="w-7 h-7 rounded hover:bg-gray-200 flex items-center justify-center">2</button>
+                <button class="w-7 h-7 rounded hover:bg-gray-200 flex items-center justify-center">3</button>
+                <span class="px-1 text-gray-400">⋯</span>
+                <button class="w-7 h-7 rounded hover:bg-gray-200 flex items-center justify-center">24</button>
+                <button class="w-7 h-7 rounded hover:bg-gray-200 flex items-center justify-center">＞</button>
+              </div>
+            </div>
+
+            <div id="history-content" class="transition-all duration-300 origin-top hidden">
+              <div class="w-full">
+                <table class="w-full text-left border-collapse table-fixed">
+                  <thead class="bg-white text-gray-800 text-sm border-b-2 border-gray-300">
+                    <tr>
+                      <th class="px-5 py-3 font-bold w-36">実行日時</th>
+                      <th class="px-5 py-3 font-bold w-56">動画</th>
+                      <th class="px-5 py-3 font-bold">判読対象</th>
+                      <th class="px-5 py-3 font-bold w-40 text-center">検知数</th>
+                    </tr>
+                  </thead>
+                  <tbody id="history-table-body" class="text-sm divide-y divide-gray-200 text-gray-700">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      
+      <div id="settings-modal" class="hidden-screen fixed inset-0 bg-black/50 z-50 flex items-center justify-center backdrop-blur-sm">
+        <div class="bg-white rounded shadow-xl w-[700px] max-w-[95vw] max-h-[90vh] flex flex-col overflow-hidden">
+          <div class="flex justify-between items-center p-4 border-b border-gray-200 bg-gray-50 relative">
+            <h3 class="font-bold text-gray-800 text-lg w-full text-center">判読条件詳細設定</h3>
+            <button onclick="closeModal()" class="absolute right-4 text-gray-400 hover:text-black text-2xl font-bold leading-none">&times;</button>
+          </div>
+          
+          <div class="p-6 overflow-y-auto flex-grow space-y-5">
+            <div class="border border-gray-300 rounded p-4 bg-white">
+              <div class="flex justify-between items-center mb-3">
+                <label class="font-bold text-sm text-gray-700">AIに指示する内容（プロンプト）</label>
+                <button onclick="resetPromptData()" class="text-xs text-[#02A2DA] hover:underline flex items-center font-medium">
+                  <i class="fa-solid fa-rotate-left mr-1"></i> デフォルトに戻す
+                </button>
+              </div>
+              <div class="flex gap-2 mb-3">
+                <select id="prompt-target-select" onchange="handlePromptSelectChange()" class="flex-grow px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-[#02A2DA] bg-white text-sm">
+                  </select>
+                <button onclick="addNewPromptTarget()" class="px-3 py-2 border border-gray-300 rounded bg-white text-gray-500 hover:bg-gray-50 flex items-center justify-center transition" title="追加">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+              <textarea id="prompt-textarea" oninput="handlePromptTextChange()" class="w-full h-40 p-2 text-sm border border-gray-300 rounded bg-white focus:outline-none focus:border-[#02A2DA] resize-none text-gray-700"></textarea>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="flex-1 border border-gray-300 rounded p-4 bg-white">
+                <div class="flex justify-between items-center mb-2">
+                  <label class="font-bold text-sm text-gray-700">AIのモデル</label>
+                  <button class="text-xs text-[#02A2DA] hover:underline flex items-center font-medium">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> デフォルトに戻す
+                  </button>
+                </div>
+                <select class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-[#02A2DA] bg-white text-sm">
+                  <option>gpt-4.1</option>
+                  <option>gpt-4.1-mini</option>
+                  <option>gpt-5.4</option>
+                  <option selected>gpt-5.4-mini</option>
+                </select>
+              </div>
+              <div class="flex-1 border border-gray-300 rounded p-4 bg-white">
+                <div class="flex justify-between items-center mb-2">
+                  <label class="font-bold text-sm text-gray-700">AIが視る間隔</label>
+                  <button class="text-xs text-[#02A2DA] hover:underline flex items-center font-medium">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> デフォルトに戻す
+                  </button>
+                </div>
+                <select class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-[#02A2DA] bg-white text-sm">
+                  <option>1秒</option>
+                  <option selected>2秒</option>
+                  <option>3秒</option>
+                  <option>4秒</option>
+                  <option>5秒</option>
+                  <option>10秒</option>
+                  <option>15秒</option>
+                  <option>30秒</option>
+                  <option>60秒</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="border border-gray-300 rounded p-4 bg-white">
+              <div class="flex justify-between items-center mb-2">
+                <label class="font-bold text-sm text-gray-700">検知ワード</label>
+                <button class="text-xs text-[#02A2DA] hover:underline flex items-center font-medium">
+                  <i class="fa-solid fa-rotate-left mr-1"></i> デフォルトに戻す
+                </button>
+              </div>
+              <select class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-[#02A2DA] bg-white text-sm">
+                <option selected>true</option>
+                <option>false</option>
+              </select>
+            </div>
+
+          </div>
+          
+          <div class="p-4 border-t border-gray-200 bg-gray-50 flex justify-center gap-4">
+            <button onclick="closeModal()" class="px-6 py-2 border border-gray-300 text-gray-700 bg-white font-medium rounded hover:bg-gray-100 transition shadow-sm">キャンセル</button>
+            <button onclick="closeModal()" class="px-8 py-2 bg-[#02A2DA] text-white font-medium rounded hover:bg-[#028bbd] transition shadow-md">設定を保存</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-result" class="hidden-screen w-full h-full flex flex-col bg-[#f0f4f8] overflow-hidden">
+      <div class="w-full mx-auto flex flex-col h-full p-6 max-w-7xl">
+        
+        <div class="flex justify-between items-center mb-6">
+          <div class="flex items-center gap-6">
+            <button onclick="switchScreen('screen-main')" class="text-[#02A2DA] font-bold hover:underline text-lg flex items-center whitespace-nowrap">
+              <i class="fa-solid fa-chevron-left mr-2"></i> 戻る
+            </button>
+            <div class="text-sm text-gray-600 bg-white px-4 py-2 border border-gray-200 rounded shadow-sm flex items-center">
+              <a href="#" onclick="event.preventDefault(); alert('プロンプト設定をダウンロードします');" class="font-bold text-[#02A2DA] hover:underline flex items-center gap-1">
+                <i class="fa-solid fa-download"></i> AIに指示した内容（プロンプト）
+              </a>
+              <span class="mx-3 text-gray-300">|</span>
+              <span class="font-bold">AIのモデル:</span> gpt-4.1
+              <span class="mx-3 text-gray-300">|</span>
+              <span class="font-bold">AIが視た間隔:</span> 2秒
+              <span class="mx-3 text-gray-300">|</span>
+              <span class="font-bold">検知ワード:</span> true
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <button class="bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded text-sm hover:bg-gray-50 font-medium shadow-sm flex items-center whitespace-nowrap">
+              <i class="fa-solid fa-download mr-2 text-[#02A2DA]"></i>ダウンロード
+            </button>
+            <button onclick="window.open('https://map.jrnc.jp/GMap?mapid=13370', '_blank')" class="bg-[#02A2DA] text-white px-4 py-2 rounded text-sm hover:bg-[#028bbd] font-medium shadow-sm flex items-center transition whitespace-nowrap">
+              <i class="fa-solid fa-map-location-dot mr-2"></i>デジマップに表示
+            </button>
+          </div>
+        </div>
+
+        <div class="flex-grow overflow-y-auto bg-white border border-gray-300 shadow-sm rounded">
+          <table class="w-full text-left border-collapse text-sm table-fixed">
+            <colgroup>
+              <col class="w-32">   <col class="w-24">   <col class="w-28">   <col class="w-48">   <col class="w-56">   <col class="w-auto"> <col class="w-16">
+            </colgroup>
+            <thead class="bg-gray-100 text-gray-800 border-b-2 border-gray-300 sticky top-0 z-10 shadow-sm">
+              <tr>
+                <th class="px-4 py-3 font-bold border-r border-gray-200">対象</th>
+                <th class="px-4 py-3 font-bold border-r border-gray-200">時刻</th>
+                <th class="px-4 py-3 font-bold border-r border-gray-200">キロ程</th>
+                <th class="px-4 py-3 font-bold border-r border-gray-200">緯度経度</th>
+                <th class="px-4 py-3 font-bold border-r border-gray-200 text-center">サムネイル</th>
+                <th class="px-4 py-3 font-bold border-r border-gray-200">判読結果</th>
+                <th class="px-4 py-3 font-bold text-center">誤り</th>
+              </tr>
+            </thead>
+            <tbody id="result-table-body" class="divide-y divide-gray-200 text-gray-800">
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // --- Data Mocks ---
+
+    let targetTags = ['工事用クレーン', '工事用足場', '工事用防音シート', '工事用重機械'];
+
+    // プロンプトデータの初期状態を保持するためのオブジェクト
+    const initialPromptData = {
+      '工事用クレーン': '* 工事用クレーン\n- 工事用クレーンとは、工事現場などに設置されているクレーンで、細長い形状で、また、稼働時は他の家屋よりも上空に飛び出ている建設用の重機です。\n- 色は赤や白が多いですが、黄色やオレンジ、その他様々な色のものもあります。\n- 稼働していないときは、ブームを収納し、トラックのような状態です。\n- 画像内に工事用クレーンが明確に認識される、または判断が難しい場合は、クレーン：true と答えてください。\n- クレーンが写っていない場合は、クレーン：false と答えてください。',
+      '工事用足場': '* 工事用足場\n- 工事用足場とは、建造物の建設・修繕などの高所作業において、作業員の足場として仮設される構造物です。\n- 通常、金属製のパイプや布板等で組み立てられ、安全ネットや防音シートで覆われていることがあります。\n- 画像内に工事用足場が明確に認識される、または判断が難しい場合は、足場：true と答えてください。\n- 足場が写っていない場合は、足場：false と答えてください。',
+      '工事用防音シート': '* 工事用防音シート\n- 工事用防音シートとは、工事現場からの騒音や粉塵を防ぐために、足場などの周囲に設置されるシートです。\n- 画像内に工事用防音シートが明確に認識される、または判断が難しい場合は、防音シート：true と答えてください。\n- 防音シートが写っていない場合は、防音シート：false と答えてください。',
+      '工事用重機械': '* 工事用重機械\n- 工事用重機械とは、ショベルカーやブルドーザーなど、土木・建築工事に使用される大型の機械です。\n- 画像内に工事用重機械が明確に認識される、または判断が難しい場合は、重機械：true と答えてください。\n- 重機械が写っていない場合は、重機械：false と答えてください。'
+    };
+
+    // 編集可能なプロンプトデータ
+    let promptData = { ...initialPromptData };
+
+    const historyData = [
+      { datetime: '2026-05-18 12:58', video: '2026-05-17 10:12 福塩線 下り', targets: '工事用クレーン, 工事用足場, 工事用防音シート', count: '5箇所', isLink: true },
+      { datetime: '2026-05-17 12:58', video: '2026-05-16 10:12 福塩線 下り', targets: '工事用クレーン', count: '1箇所', isLink: true },
+      { datetime: '2026-05-16 12:58', video: '2026-05-15 10:12 福塩線 下り', targets: '工事用クレーン', count: '検知なし', isLink: false },
+      { datetime: '2026-05-15 12:58', video: '2026-05-14 10:12 福塩線 下り', targets: '工事用クレーン, 工事用足場', count: '3箇所', isLink: true },
+      { datetime: '2026-05-14 12:58', video: '2026-05-13 10:12 福塩線 下り', targets: '工事用クレーン, 工事用足場, 工事用防音シート, 工事用重機械', count: '2箇所', isLink: true },
+      { datetime: '2026-05-13 12:58', video: '2026-05-12 10:12 福塩線 下り', targets: '工事用クレーン, 工事用足場, 工事用防音シート, 工事用重機械', count: '4箇所', isLink: true },
+      { datetime: '2026-05-12 12:58', video: '2026-05-11 10:12 福塩線 下り', targets: '工事用足場', count: '1箇所', isLink: true },
+      { datetime: '2026-05-11 12:58', video: '2026-05-10 10:12 福塩線 下り', targets: '工事用クレーン', count: '検知なし', isLink: false },
+      { datetime: '2026-05-10 12:58', video: '2026-05-09 10:12 福塩線 下り', targets: '工事用重機械', count: '1箇所', isLink: true },
+      { datetime: '2026-05-09 12:58', video: '2026-05-08 10:12 福塩線 下り', targets: '工事用防音シート', count: '2箇所', isLink: true },
+      { datetime: '2026-05-08 12:58', video: '2026-05-07 10:12 福塩線 下り', targets: '工事用クレーン', count: '検知なし', isLink: false },
+    ];
+
+    const resultData = [
+      { 
+        target: '工事用クレーン', 
+        time: '10:41:14', 
+        kilo: '福塩線 4k123m', 
+        latlon: '34.5122362, 133.3497240', 
+        resultTitle: '工事用クレーン: true',
+        reason: '判断根拠: 画像の左寄りの踏切付近に、黄色〜オレンジ色のアームと車体を持つ小型の建設機械（重機）が明確に写っています。右側にも同様に建設機械らしき部分が見えますが、少なくとも左側の機械は形状から重機と判断できます。',
+        img: '画像3.jpg'
+      },
+      { 
+        target: '工事用防音シート', 
+        time: '9:30:10', 
+        kilo: '福塩線 3k123m', 
+        latlon: '34.5040503, 133.3459663', 
+        resultTitle: '工事用防音シート: true',
+        reason: '判断根拠: 画像の右側に、窓や扉など建物特有の構造がなく、足場を覆うような均一で無機質な白い平面が広がっている点や、仮設物に設置されることの多い青い看板がある視覚的特徴から、一時的な工事用防音シートであると判断できます。',
+        img: '画像3.jpg'
+      },
+      { 
+        target: '工事用足場', 
+        time: '9:25:05', 
+        kilo: '福塩線 2k500m', 
+        latlon: '34.4981121, 133.3412001', 
+        resultTitle: '工事用足場: true',
+        reason: '判断根拠: 線路脇の建物に沿って金属製のパイプが組まれていることが確認できます。',
+        img: '画像3.jpg'
+      },
+      { 
+        target: '工事用重機械', 
+        time: '9:20:20', 
+        kilo: '福塩線 2k100m', 
+        latlon: '34.4950011, 133.3385012', 
+        resultTitle: '工事用重機械: true',
+        reason: '判断根拠: 線路付近の更地にショベルカーが停車しているのが見えます。',
+        img: '画像3.jpg'
+      },
+      { 
+        target: '工事用クレーン', 
+        time: '9:15:14', 
+        kilo: '福塩線 1k800m', 
+        latlon: '34.4921005, 133.3351023', 
+        resultTitle: '工事用クレーン: true',
+        reason: '判断根拠: 遠方に高く伸びた赤いクレーンのアームが確認できます。',
+        img: '画像3.jpg'
+      },
+      { 
+        target: '工事用防音シート', 
+        time: '9:12:40', 
+        kilo: '福塩線 1k200m', 
+        latlon: '34.4885002, 133.3312005', 
+        resultTitle: '工事用防音シート: true',
+        reason: '判断根拠: 建設中の建物を覆う青い防音シートが広範囲にわたって確認されます。',
+        img: '画像3.jpg'
+      },
+      { 
+        target: '工事用足場', 
+        time: '9:08:15', 
+        kilo: '福塩線 0k900m', 
+        latlon: '34.4851234, 133.3284567', 
+        resultTitle: '工事用足場: true',
+        reason: '判断根拠: 住宅の修繕工事と思われる足場が組まれています。',
+        img: '画像3.jpg'
+      },
+      { 
+        target: '工事用クレーン', 
+        time: '9:05:50', 
+        kilo: '福塩線 0k500m', 
+        latlon: '34.4829876, 133.3256789', 
+        resultTitle: '工事用クレーン: true',
+        reason: '判断根拠: トラッククレーンが道路脇に停車し、作業の準備をしている様子が伺えます。',
+        img: '画像3.jpg'
+      },
+      { 
+        target: '工事用重機械', 
+        time: '9:02:10', 
+        kilo: '福塩線 0k200m', 
+        latlon: '34.4801234, 133.3223456', 
+        resultTitle: '工事用重機械: true',
+        reason: '判断根拠: 道路工事に使用されるブルドーザーが確認できます。',
+        img: '画像3.jpg'
+      },
+      { 
+        target: '工事用防音シート', 
+        time: '8:58:05', 
+        kilo: '福塩線 0k100m', 
+        latlon: '34.4785678, 133.3201234', 
+        resultTitle: '工事用防音シート: true',
+        reason: '判断根拠: 駅近くのビル工事現場で白い防音シートが張られています。',
+        img: '画像3.jpg'
+      },
+      { 
+        target: '工事用足場', 
+        time: '8:55:30', 
+        kilo: '福塩線 0k050m', 
+        latlon: '34.4770001, 133.3190002', 
+        resultTitle: '工事用足場: true',
+        reason: '判断根拠: 高架橋の橋脚部分に点検用の足場が設置されています。',
+        img: '画像3.jpg'
+      }
+    ];
+
+    // --- App Logic ---
+
+    // プロンプト設定の初期化
+    function initPromptSettings() {
+      const select = document.getElementById('prompt-target-select');
+      select.innerHTML = Object.keys(promptData).map(key => `<option value="${key}">${key}</option>`).join('');
+      handlePromptSelectChange();
+    }
+
+    // ドロップダウン選択変更時の処理
+    function handlePromptSelectChange() {
+      const select = document.getElementById('prompt-target-select');
+      const textarea = document.getElementById('prompt-textarea');
+      textarea.value = promptData[select.value] || '';
+    }
+
+    // テキストエリア編集時の処理
+    function handlePromptTextChange() {
+      const select = document.getElementById('prompt-target-select');
+      const textarea = document.getElementById('prompt-textarea');
+      promptData[select.value] = textarea.value;
+    }
+
+    // 新しいプロンプト対象を追加する処理
+    function addNewPromptTarget() {
+      const newTarget = prompt('新しい判読対象の名前を入力してください：');
+      if (newTarget && newTarget.trim() !== '') {
+        const targetName = newTarget.trim();
+        if (!promptData[targetName]) {
+          // 初期テンプレートを追加
+          promptData[targetName] = `* ${targetName}\n- ${targetName}の定義をここに入力してください。\n- 画像内に${targetName}が明確に認識される、または判断が難しい場合は、${targetName}：true と答えてください。\n- ${targetName}が写っていない場合は、${targetName}：false と答えてください。`;
+          
+          const select = document.getElementById('prompt-target-select');
+          const option = document.createElement('option');
+          option.value = targetName;
+          option.textContent = targetName;
+          select.appendChild(option);
+        }
+        document.getElementById('prompt-target-select').value = targetName;
+        handlePromptSelectChange();
+      }
+    }
+
+    // プロンプトをデフォルトに戻す処理
+    function resetPromptData() {
+      promptData = { ...initialPromptData };
+      initPromptSettings();
+    }
+
+    let videoDataList = [];
+    function generateVideoList() {
+      videoDataList = [];
+      const lines = ['福塩線 上り', '福塩線 下り', '山陽本線 上り', '山陽本線 下り'];
+      for(let i=0; i<100; i++) {
+        let d = new Date(2026, 4, 19 - Math.floor(i/2));
+        let yyyy = d.getFullYear();
+        let mm = String(d.getMonth() + 1).padStart(2, '0');
+        let dd = String(d.getDate()).padStart(2, '0');
+        let time = i % 2 === 0 ? '10:10' : '06:54';
+        
+        videoDataList.push({
+          id: i,
+          date: `${yyyy}-${mm}-${dd} ${time}`,
+          line: lines[i % 4],
+          selected: i === 2
+        });
+      }
+    }
+
+    let isVideoLoaded = false;
+    function loadVideoListAsync(duration = 10000) {
+      if(isVideoLoaded) return;
+      
+      const loadingEl = document.getElementById('video-list-loading');
+      const listEl = document.getElementById('video-list');
+      
+      loadingEl.classList.remove('hidden');
+      listEl.classList.add('hidden');
+
+      setTimeout(() => {
+        generateVideoList();
+        renderVideoList();
+        loadingEl.classList.add('hidden');
+        listEl.classList.remove('hidden');
+        isVideoLoaded = true;
+      }, duration);
+    }
+
+    let isWaitingForMapReturn = false;
+
+    function openDigiMap() {
+      const currentUrl = encodeURIComponent(window.location.href);
+      window.open(`https://map.jrnc.jp/Gmap?origin=${currentUrl}`, '_blank');
+      isWaitingForMapReturn = true;
+    }
+
+    window.addEventListener('focus', () => {
+      if (isWaitingForMapReturn) {
+        isWaitingForMapReturn = false;
+        isVideoLoaded = false; 
+        loadVideoListAsync(5000); 
+      }
+    });
+
+    function switchScreen(screenId) {
+      const screens = ['screen-login', 'screen-main', 'screen-result'];
+      screens.forEach(id => {
+        document.getElementById(id).classList.add('hidden-screen');
+      });
+      document.getElementById(screenId).classList.remove('hidden-screen');
+
+      const header = document.getElementById('main-header');
+      if (screenId === 'screen-login') {
+        header.classList.add('hidden-screen');
+      } else {
+        header.classList.remove('hidden-screen');
+      }
+
+      if(screenId === 'screen-main') {
+        loadVideoListAsync(); 
+        renderTags();
+        renderHistoryList();
+      }
+      if(screenId === 'screen-result') renderResultScreen();
+      
+      closeUserMenu();
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      switchScreen('screen-main');
+    }
+
+    function logout() {
+      switchScreen('screen-login');
+      isVideoLoaded = false; 
+    }
+
+    function toggleUserMenu(event) {
+      event.stopPropagation();
+      const menu = document.getElementById('user-dropdown');
+      menu.classList.toggle('hidden');
+    }
+
+    function closeUserMenu() {
+      const menu = document.getElementById('user-dropdown');
+      if (menu && !menu.classList.contains('hidden')) {
+        menu.classList.add('hidden');
+      }
+    }
+
+    function toggleAddTargetTooltip(event) {
+      event.stopPropagation();
+      const tooltip = document.getElementById('add-target-tooltip');
+      tooltip.classList.toggle('hidden');
+    }
+
+    function selectTooltipTarget(event, name) {
+      event.preventDefault();
+      if (!targetTags.includes(name)) {
+        targetTags.push(name);
+        renderTags();
+      }
+      document.getElementById('add-target-tooltip').classList.add('hidden');
+    }
+
+    document.addEventListener('click', (event) => {
+      const container = document.getElementById('user-menu-container');
+      if (container && !container.contains(event.target)) {
+        closeUserMenu();
+      }
+      
+      const tooltip = document.getElementById('add-target-tooltip');
+      if (tooltip && !tooltip.classList.contains('hidden')) {
+        tooltip.classList.add('hidden');
+      }
+    });
+
+    function toggleHistory() {
+      const content = document.getElementById('history-content');
+      const chevron = document.getElementById('history-chevron');
+      if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        chevron.classList.remove('rotate-180');
+      } else {
+        content.classList.add('hidden');
+        chevron.classList.add('rotate-180');
+      }
+    }
+
+    function openModal() {
+      document.getElementById('settings-modal').classList.remove('hidden-screen');
+      initPromptSettings(); // モーダルを開いた時にプロンプト設定を初期化
+    }
+    
+    function closeModal() {
+      document.getElementById('settings-modal').classList.add('hidden-screen');
+    }
+
+    function renderTags() {
+      const container = document.getElementById('target-tags');
+      container.innerHTML = targetTags.map((tag, idx) => `
+        <div class="bg-[#f1f5f9] text-gray-700 border border-gray-300 px-3 py-1.5 rounded-full text-xs flex items-center gap-2 font-medium shadow-sm">
+          ${tag}
+          <button onclick="removeTag(${idx})" class="text-gray-400 hover:text-red-500 transition"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      `).join('');
+    }
+
+    function removeTag(idx) {
+      targetTags.splice(idx, 1);
+      renderTags();
+    }
+
+    function selectVideo(id) {
+      videoDataList.forEach(v => v.selected = (v.id === id));
+      renderVideoList();
+    }
+
+    function startAnalysis() {
+      const btn = document.getElementById('start-btn');
+      const glow = document.getElementById('start-btn-glow');
+      if (btn.disabled) return;
+
+      btn.disabled = true;
+      
+      btn.classList.remove('bg-[#02A2DA]', 'hover:brightness-110', 'border-[#02A2DA]');
+      btn.classList.add('bg-gray-400', 'cursor-not-allowed', 'border-gray-400');
+      glow.classList.remove('group-hover:opacity-80');
+      
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-white"></i><span class="text-white">判読中...</span>`;
+
+      const newEntry = {
+        datetime: new Date().toISOString().slice(0, 16).replace('T', ' '),
+        video: videoDataList.find(v => v.selected)?.date + ' ' + (videoDataList.find(v => v.selected)?.line || '') || '未選択',
+        targets: targetTags.join(', '),
+        count: 'フレーム抽出中...',
+        isLink: false,
+        isProcessing: true
+      };
+      historyData.unshift(newEntry);
+      
+      const content = document.getElementById('history-content');
+      const chevron = document.getElementById('history-chevron');
+      if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        chevron.classList.remove('rotate-180');
+      }
+
+      renderHistoryList();
+      document.getElementById('history-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      let elapsed = 0;
+      const totalDuration = 30000;
+      const extractDuration = 10000;
+      const interpretationDuration = 20000;
+      const intervalTime = 250;
+
+      const intervalId = setInterval(() => {
+        elapsed += intervalTime;
+
+        if (elapsed <= extractDuration) {
+          newEntry.count = 'フレーム抽出中...';
+        } else if (elapsed < totalDuration) {
+          const timeInInterp = elapsed - extractDuration;
+          let currentFrame = Math.floor((timeInInterp / interpretationDuration) * 90);
+          if (currentFrame > 90) currentFrame = 90;
+          newEntry.count = `判読中（${currentFrame}/90）`;
+        } else {
+          clearInterval(intervalId);
+          newEntry.count = '11箇所';
+          newEntry.isLink = true;
+          newEntry.isProcessing = false;
+          
+          btn.disabled = false;
+          btn.classList.remove('bg-gray-400', 'cursor-not-allowed', 'border-gray-400');
+          btn.classList.add('bg-[#02A2DA]', 'hover:brightness-110', 'border-[#02A2DA]');
+          glow.classList.add('group-hover:opacity-80');
+          
+          btn.innerHTML = `<span class="text-white">スタート</span>`;
+        }
+        
+        renderHistoryList();
+      }, intervalTime);
+    }
+
+    function renderVideoList() {
+      const list = document.getElementById('video-list');
+      list.innerHTML = videoDataList.map(v => `
+        <li onclick="selectVideo(${v.id})" class="cursor-pointer border-b border-gray-200 transition ${v.selected ? 'bg-[#e6f6fc]' : 'hover:bg-gray-50'}">
+          <a class="block px-4 py-3 text-[14px] ${v.selected ? 'text-[#017096] font-bold' : 'text-[#02A2DA] hover:underline underline-offset-2'}">
+            ${v.date} ${v.line}
+          </a>
+        </li>
+      `).join('');
+    }
+
+    function renderHistoryList() {
+      const tbody = document.getElementById('history-table-body');
+      tbody.innerHTML = historyData.slice(0, 10).map(d => {
+        let countHtml = '';
+        if (d.isProcessing) {
+          countHtml = `
+            <span class="text-[#02A2DA] font-bold text-sm flex justify-center items-center">
+              <i class="fa-solid fa-spinner fa-spin mr-2"></i>${d.count}
+            </span>
+          `;
+        } else if (d.isLink) {
+           countHtml = `<a href="javascript:void(0)" onclick="switchScreen('screen-result')" class="text-[#02A2DA] font-bold hover:underline">${d.count}</a>`;
+        } else {
+           countHtml = `<span class="text-gray-500">${d.count}</span>`;
+        }
+
+        return `
+        <tr class="hover:bg-gray-50 transition">
+          <td class="px-5 py-3 border-b border-gray-200 whitespace-nowrap">${d.datetime}</td>
+          <td class="px-5 py-3 border-b border-gray-200">${d.video}</td>
+          <td class="px-5 py-3 border-b border-gray-200 pr-8 leading-snug break-all">${d.targets}</td>
+          <td class="px-5 py-3 border-b border-gray-200 text-center align-middle">${countHtml}</td>
+        </tr>
+      `}).join('');
+    }
+
+    function renderResultScreen() {
+      const tbody = document.getElementById('result-table-body');
+      tbody.innerHTML = resultData.map(r => `
+        <tr class="hover:bg-gray-50 transition">
+          <td class="px-4 py-4 border-r border-b border-gray-200 align-top font-bold text-gray-700 break-words">${r.target}</td>
+          <td class="px-4 py-4 border-r border-b border-gray-200 align-top text-gray-600">${r.time}</td>
+          <td class="px-4 py-4 border-r border-b border-gray-200 align-top text-gray-600">${r.kilo}</td>
+          <td class="px-4 py-4 border-r border-b border-gray-200 align-top text-[#02A2DA] hover:underline cursor-pointer font-mono text-xs break-all" onclick="window.open('https://map.jrnc.jp/GMap?lat=${r.latlon.split(',')[0].trim()}&lon=${r.latlon.split(',')[1].trim()}&zoom=20', '_blank')">
+            ${r.latlon.replace(', ', '<br>')}
+          </td>
+          <td class="px-4 py-4 border-r border-b border-gray-200 align-top bg-black/5 text-center">
+             <img src="${r.img}" class="w-full h-auto max-h-32 object-contain border border-gray-400 shadow-sm mx-auto bg-black/90" alt="Result frame">
+          </td>
+          <td class="px-4 py-4 border-r border-b border-gray-200 align-top">
+             <div class="font-bold mb-2 text-[#02A2DA] break-words">${r.resultTitle}</div>
+             <div class="text-gray-700 leading-relaxed text-sm break-words">${r.reason}</div>
+          </td>
+          <td class="px-4 py-4 border-b border-gray-200 align-middle text-center">
+             <input type="checkbox" class="w-5 h-5 text-[#02A2DA] rounded border-gray-300 cursor-pointer">
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      switchScreen('screen-login');
+      initPromptSettings(); // 初期データ読み込み
+    });
+
+  </script>
+</body>
+</html>
